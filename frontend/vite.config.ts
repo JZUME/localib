@@ -16,6 +16,9 @@ export default defineConfig({
 			},
 			workbox: {
 				cleanupOutdatedCaches: true,
+				// The main bundles (notably the legacy build) exceed Workbox's 2 MiB
+				// default. They must still be precached for the app to work offline.
+				maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
 			},
 			includeAssets: ["*.png", "*.webp"],
 		}),
